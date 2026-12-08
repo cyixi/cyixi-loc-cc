@@ -45,9 +45,23 @@
   <a class="back" href="https://githublife.com/cyixi">← 返回专辑墙</a>
   <div class="disc" id="disc"><img src="covers/children-of-the-sun.jpg" alt="太阳之子 封面"></div>
   <h1>太阳之子</h1>
-  <div class="meta">2026 · 0 首</div>
+  <div class="meta">2026 · 13 首</div>
   <button class="playall" id="playall">▷ 播放全部</button>
-  <div class="empty">曲目整理中，音频陆续上线</div>
+  <ol>
+    <li><span class="no">01</span><span class="t">太阳之子</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
+    <li><span class="no">02</span><span class="t">西西里</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
+    <li><span class="no">03</span><span class="t">那天下雨了</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
+    <li><span class="no">04</span><span class="t">湘女多情</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
+    <li><span class="no">05</span><span class="t">谁稀罕</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
+    <li><span class="no">06</span><span class="t">七月的极光</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
+    <li><span class="no">07</span><span class="t">爱琴海</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
+    <li><span class="no">08</span><span class="t">I Do</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
+    <li><span class="no">09</span><span class="t">圣徒</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
+    <li><span class="no">10</span><span class="t">女儿殿下</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
+    <li><span class="no">11</span><span class="t">淘金小镇</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
+    <li><span class="no">12</span><span class="t">乡间的路</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
+    <li><span class="no">13</span><span class="t">圣诞星</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
+  </ol>
 </div>
 <div id="bar"><div class="in">
   <div class="row">
@@ -61,7 +75,7 @@
 <div id="toast"></div>
 <audio id="au" preload="none"></audio>
 <script>
-const TRACKS = [];
+const TRACKS = [{"title": "太阳之子", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/01.mp3"}, {"title": "西西里", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/02.mp3"}, {"title": "那天下雨了", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/03.mp3"}, {"title": "湘女多情", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/04.mp3"}, {"title": "谁稀罕", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/05.mp3"}, {"title": "七月的极光", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/06.mp3"}, {"title": "爱琴海", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/07.mp3"}, {"title": "I Do", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/08.mp3"}, {"title": "圣徒", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/09.mp3"}, {"title": "女儿殿下", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/10.mp3"}, {"title": "淘金小镇", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/11.mp3"}, {"title": "乡间的路", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/12.mp3"}, {"title": "圣诞星", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/13.mp3"}];
 const au = document.getElementById('au');
 const disc = document.getElementById('disc');
 const bar = document.getElementById('bar');
