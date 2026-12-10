@@ -6,111 +6,162 @@
 <title>周杰伦专辑 · cyixi</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f3eee3; color:#26221c; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f3eee3; color:#26221c; padding-bottom:110px; }
   .wrap { max-width:640px; margin:0 auto; padding:36px 20px 48px; text-align:center; }
   .avatar { width:84px; height:84px; margin:0 auto 12px; border-radius:50%;
-             background:radial-gradient(circle at 35% 35%, #b79cff, #7b5cff 70%); }
+            background:radial-gradient(circle at 35% 35%, #b79cff, #7b5cff 70%); }
   h1 { font-size:22px; margin-bottom:4px; }
   .sub { color:#8a8172; font-size:14px; margin-bottom:30px; }
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:26px 18px; }
-  .card { text-decoration:none; color:inherit; display:block; }
+  .card { text-decoration:none; color:inherit; display:block; cursor:pointer; }
   .cover { position:relative; display:block; border-radius:14px; overflow:hidden;
-            box-shadow:0 10px 26px rgba(60,50,30,.20); aspect-ratio:1/1; background:#e7dfcc; }
+           box-shadow:0 10px 26px rgba(60,50,30,.20); aspect-ratio:1/1; background:#e7dfcc; }
   .cover img { width:100%; height:100%; object-fit:cover; display:block; }
   .play { position:absolute; right:10px; bottom:10px; width:38px; height:38px; border-radius:50%;
-           background:#c93b4e; color:#fff; display:flex; align-items:center; justify-content:center;
-           font-size:15px; box-shadow:0 4px 12px rgba(0,0,0,.25); }
+          background:#c93b4e; color:#fff; display:flex; align-items:center; justify-content:center;
+          font-size:15px; box-shadow:0 4px 12px rgba(0,0,0,.25); }
   .name { display:block; margin-top:10px; font-size:15px; font-weight:600; }
   .year { display:block; margin-top:2px; font-size:12px; color:#8a8172; }
+  .awrap { max-width:560px; margin:0 auto; padding:28px 20px 0; text-align:center; }
+  .back { display:inline-block; margin-bottom:18px; color:#8a8172; text-decoration:none; font-size:14px; cursor:pointer; }
+  .disc { width:230px; height:230px; margin:6px auto 18px; border-radius:50%; padding:14px;
+          background:repeating-radial-gradient(circle,#2b2b2b 0 2px,#1c1c1c 2px 4px); box-shadow:0 14px 34px rgba(60,50,30,.28); }
+  .disc img { width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; }
+  .disc.playing { animation:spin 14s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .atitle { font-size:24px; margin-bottom:6px; }
+  .meta { color:#8a8172; font-size:14px; margin-bottom:18px; }
+  .playall { background:#33302a; color:#fff; border:0; border-radius:999px; padding:11px 34px; font-size:15px; cursor:pointer; }
+  .playall:active { transform:scale(.97); }
+  ol { list-style:none; margin-top:26px; text-align:left; }
+  li { display:flex; align-items:center; gap:12px; padding:12px 8px; border-bottom:1px solid #e3dccb; cursor:pointer; border-radius:8px; }
+  li:hover { background:#ece5d3; }
+  li .no { color:#a2987f; width:26px; font-size:13px; }
+  li .t { flex:1; font-size:16px; }
+  li .a { color:#a2987f; font-size:12px; }
+  li .heart { color:#c9bfa8; }
+  li.now .t { font-weight:700; }
+  li.pending { opacity:.55; }
+  #bar { position:fixed; left:0; right:0; bottom:0; background:rgba(38,34,28,.96); color:#f3eee3; display:none; z-index:10; }
+  #bar .in { max-width:560px; margin:0 auto; padding:10px 16px 14px; }
+  #bar .row { display:flex; align-items:center; gap:14px; }
+  #bar .info { flex:1; min-width:0; cursor:pointer; }
+  #bar .info b { display:block; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #bar .info span { font-size:12px; color:#bdb29a; }
+  #bar button { background:none; border:0; color:#f3eee3; font-size:20px; cursor:pointer; padding:4px 6px; }
+  #prog { height:4px; background:#57503f; border-radius:2px; margin-top:10px; cursor:pointer; }
+  #fill { height:100%; width:0; background:#d8b45a; border-radius:2px; }
+  #toast { position:fixed; left:50%; bottom:120px; transform:translateX(-50%); background:#33302a; color:#fff; padding:9px 18px; border-radius:999px; font-size:13px; display:none; z-index:11; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="avatar"></div>
-  <h1>cyixi</h1>
-  <div class="sub">周杰伦 · 16 张专辑</div>
-  <div class="grid">
-    <a class="card" href="jay.html">
-      <span class="cover"><img src="covers/jay.jpg" alt="Jay 封面" loading="lazy"><span class="play">▶</span></span>
-      <span class="name">Jay</span>
-      <span class="year">2000</span>
-    </a>
-    <a class="card" href="fantasy.html">
-      <span class="cover"><img src="covers/fantasy.jpg" alt="范特西 封面" loading="lazy"><span class="play">▶</span></span>
-      <span class="name">范特西</span>
-      <span class="year">2001</span>
-    </a>
-    <a class="card" href="eight-dimensions.html">
-      <span class="cover"><img src="covers/eight-dimensions.jpg" alt="八度空间 封面" loading="lazy"><span class="play">▶</span></span>
-      <span class="name">八度空间</span>
-      <span class="year">2002</span>
-    </a>
-    <a class="card" href="ye-hui-mei.html">
-      <span class="cover"><img src="covers/ye-hui-mei.jpg" alt="叶惠美 封面" loading="lazy"><span class="play">▶</span></span>
-      <span class="name">叶惠美</span>
-      <span class="year">2003</span>
-    </a>
-    <a class="card" href="qi-li-xiang.html">
-      <span class="cover"><img src="covers/qi-li-xiang.jpg" alt="七里香 封面" loading="lazy"><span class="play">▶</span></span>
-      <span class="name">七里香</span>
-      <span class="year">2004</span>
-    </a>
-    <a class="card" href="novembers-chopin.html">
-      <span class="cover"><img src="covers/novembers-chopin.jpg" alt="十一月的萧邦 封面" loading="lazy"><span class="play">▶</span></span>
-      <span class="name">十一月的萧邦</span>
-      <span class="year">2005</span>
-    </a>
-    <a class="card" href="still-fantasy.html">
-      <span class="cover"><img src="covers/still-fantasy.jpg" alt="依然范特西 封面" loading="lazy"><span class="play">▶</span></span>
-      <span class="name">依然范特西</span>
-      <span class="year">2006</span>
-    </a>
-    <a class="card" href="on-the-run.html">
-      <span class="cover"><img src="covers/on-the-run.jpg" alt="我很忙 封面" loading="lazy"><span class="play">▶</span></span>
-      <span class="name">我很忙</span>
-      <span class="year">2007</span>
-    </a>
-    <a class="card" href="capricorn.html">
-      <span class="cover"><img src="covers/capricorn.jpg" alt="魔杰座 封面" loading="lazy"><span class="play">▶</span></span>
-      <span class="name">魔杰座</span>
-      <span class="year">2008</span>
-    </a>
-    <a class="card" href="the-era.html">
-      <span class="cover"><img src="covers/the-era.jpg" alt="跨时代 封面" loading="lazy"><span class="play">▶</span></span>
-      <span class="name">跨时代</span>
-      <span class="year">2010</span>
-    </a>
-    <a class="card" href="exclamation-mark.html">
-      <span class="cover"><img src="covers/exclamation-mark.jpg" alt="惊叹号 封面" loading="lazy"><span class="play">▶</span></span>
-      <span class="name">惊叹号</span>
-      <span class="year">2011</span>
-    </a>
-    <a class="card" href="opus-12.html">
-      <span class="cover"><img src="covers/opus-12.jpg" alt="十二新作 封面" loading="lazy"><span class="play">▶</span></span>
-      <span class="name">十二新作</span>
-      <span class="year">2012</span>
-    </a>
-    <a class="card" href="aiyo-not-bad.html">
-      <span class="cover"><img src="covers/aiyo-not-bad.jpg" alt="哎呦，不错哦 封面" loading="lazy"><span class="play">▶</span></span>
-      <span class="name">哎呦，不错哦</span>
-      <span class="year">2014</span>
-    </a>
-    <a class="card" href="bedtime-stories.html">
-      <span class="cover"><img src="covers/bedtime-stories.jpg" alt="周杰伦的床边故事 封面" loading="lazy"><span class="play">▶</span></span>
-      <span class="name">周杰伦的床边故事</span>
-      <span class="year">2016</span>
-    </a>
-    <a class="card" href="greatest-works.html">
-      <span class="cover"><img src="covers/greatest-works.jpg" alt="最伟大的作品 封面" loading="lazy"><span class="play">▶</span></span>
-      <span class="name">最伟大的作品</span>
-      <span class="year">2022</span>
-    </a>
-    <a class="card" href="children-of-the-sun.html">
-      <span class="cover"><img src="covers/children-of-the-sun.jpg" alt="太阳之子 封面" loading="lazy"><span class="play">▶</span></span>
-      <span class="name">太阳之子</span>
-      <span class="year">2026</span>
-    </a>
+<div id="app"></div>
+<div id="bar"><div class="in">
+  <div class="row">
+    <button id="prev">⏮</button>
+    <button id="toggle">⏸</button>
+    <button id="next">⏭</button>
+    <div class="info" id="barinfo"><b id="cur">—</b><span id="curalbum"></span></div>
   </div>
-</div>
+  <div id="prog"><div id="fill"></div></div>
+</div></div>
+<div id="toast"></div>
+<audio id="au" preload="none"></audio>
+<script>
+const ALBUMS = [{"slug": "jay", "title": "Jay", "year": 2000, "tracks": [{"title": "可爱女人", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/01.mp3"}, {"title": "完美主义", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/02.mp3"}, {"title": "星晴", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/03.mp3"}, {"title": "娘子", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/04.mp3"}, {"title": "斗牛", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/05.mp3"}, {"title": "黑色幽默", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/06.mp3"}, {"title": "伊斯坦堡", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/07.mp3"}, {"title": "印第安老斑鸠", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/08.mp3"}, {"title": "龙卷风", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/09.mp3"}, {"title": "反方向的钟", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/10.mp3"}]}, {"slug": "fantasy", "title": "范特西", "year": 2001, "tracks": [{"title": "爱在西元前", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/01.mp3"}, {"title": "爸，我回来了", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/02.mp3"}, {"title": "简单爱", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/03.mp3"}, {"title": "忍者", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/04.mp3"}, {"title": "开不了口", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/05.mp3"}, {"title": "上海一九四三", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/06.mp3"}, {"title": "对不起", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/07.mp3"}, {"title": "威廉古堡", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/08.mp3"}, {"title": "双截棍", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/09.mp3"}, {"title": "安静", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/10.mp3"}, {"title": "蜗牛 (Live)", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@0ded947/fantasy/11.mp3"}, {"title": "你比从前快乐 (Live)", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/12.mp3"}, {"title": "世界末日 (Live)", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/13.mp3"}]}, {"slug": "eight-dimensions", "title": "八度空间", "year": 2002, "tracks": [{"title": "半兽人", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/eight-dimensions/01.mp3"}, {"title": "半岛铁盒", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/eight-dimensions/02.mp3"}, {"title": "暗号", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/eight-dimensions/03.mp3"}, {"title": "龙拳", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/eight-dimensions/04.mp3"}, {"title": "火车叨位去", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/eight-dimensions/05.mp3"}, {"title": "分裂", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/eight-dimensions/06.mp3"}, {"title": "爷爷泡的茶", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/eight-dimensions/07.mp3"}, {"title": "回到过去", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/eight-dimensions/08.mp3"}, {"title": "米兰的小铁匠", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/eight-dimensions/09.mp3"}, {"title": "最后的战役", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/eight-dimensions/10.mp3"}]}, {"slug": "ye-hui-mei", "title": "叶惠美", "year": 2003, "tracks": [{"title": "以父之名", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/ye-hui-mei/01.mp3"}, {"title": "懦夫", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/ye-hui-mei/02.mp3"}, {"title": "晴天", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/ye-hui-mei/03.mp3"}, {"title": "三年二班", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/ye-hui-mei/04.mp3"}, {"title": "东风破", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/ye-hui-mei/05.mp3"}, {"title": "你听得到", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/ye-hui-mei/06.mp3"}, {"title": "同一种调调", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/ye-hui-mei/07.mp3"}, {"title": "她的睫毛", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/ye-hui-mei/08.mp3"}, {"title": "爱情悬崖", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/ye-hui-mei/09.mp3"}, {"title": "梯田", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/ye-hui-mei/10.mp3"}, {"title": "双刀", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/ye-hui-mei/11.mp3"}]}, {"slug": "qi-li-xiang", "title": "七里香", "year": 2004, "tracks": [{"title": "我的地盘", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/qi-li-xiang/01.mp3"}, {"title": "七里香", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/qi-li-xiang/02.mp3"}, {"title": "借口", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/qi-li-xiang/03.mp3"}, {"title": "外婆", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/qi-li-xiang/04.mp3"}, {"title": "将军", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/qi-li-xiang/05.mp3"}, {"title": "搁浅", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/qi-li-xiang/06.mp3"}, {"title": "乱舞春秋", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/qi-li-xiang/07.mp3"}, {"title": "困兽之斗", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/qi-li-xiang/08.mp3"}, {"title": "园游会", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/qi-li-xiang/09.mp3"}, {"title": "止战之殇", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/qi-li-xiang/10.mp3"}]}, {"slug": "novembers-chopin", "title": "十一月的萧邦", "year": 2005, "tracks": [{"title": "夜曲", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/novembers-chopin/01.mp3"}, {"title": "蓝色风暴", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/novembers-chopin/02.mp3"}, {"title": "发如雪", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/novembers-chopin/03.mp3"}, {"title": "黑色毛衣", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/novembers-chopin/04.mp3"}, {"title": "四面楚歌", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/novembers-chopin/05.mp3"}, {"title": "枫", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/novembers-chopin/06.mp3"}, {"title": "浪漫手机", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/novembers-chopin/07.mp3"}, {"title": "逆鳞", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/novembers-chopin/08.mp3"}, {"title": "麦芽糖", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/novembers-chopin/09.mp3"}, {"title": "珊瑚海", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/novembers-chopin/10.mp3"}, {"title": "飘移", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/novembers-chopin/11.mp3"}, {"title": "一路向北", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/novembers-chopin/12.mp3"}]}, {"slug": "still-fantasy", "title": "依然范特西", "year": 2006, "tracks": [{"title": "夜的第七章", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/still-fantasy/01.mp3"}, {"title": "听妈妈的话", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/still-fantasy/02.mp3"}, {"title": "千里之外", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/still-fantasy/03.mp3"}, {"title": "本草纲目", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/still-fantasy/04.mp3"}, {"title": "退后", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/still-fantasy/05.mp3"}, {"title": "红模仿", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/still-fantasy/06.mp3"}, {"title": "心雨", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/still-fantasy/07.mp3"}, {"title": "白色风车", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/still-fantasy/08.mp3"}, {"title": "迷迭香", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/still-fantasy/09.mp3"}, {"title": "菊花台", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/still-fantasy/10.mp3"}]}, {"slug": "on-the-run", "title": "我很忙", "year": 2007, "tracks": [{"title": "牛仔很忙", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/on-the-run/01.mp3"}, {"title": "彩虹", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/on-the-run/02.mp3"}, {"title": "青花瓷", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/on-the-run/03.mp3"}, {"title": "阳光宅男", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/on-the-run/04.mp3"}, {"title": "蒲公英的约定", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/on-the-run/05.mp3"}, {"title": "无双", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/on-the-run/06.mp3"}, {"title": "我不配", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/on-the-run/07.mp3"}, {"title": "扯", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/on-the-run/08.mp3"}, {"title": "甜甜的", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/on-the-run/09.mp3"}, {"title": "最长的电影", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/on-the-run/10.mp3"}]}, {"slug": "capricorn", "title": "魔杰座", "year": 2008, "tracks": [{"title": "龙战骑士", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/capricorn/01.mp3"}, {"title": "给我一首歌的时间", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/capricorn/02.mp3"}, {"title": "蛇舞", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/capricorn/03.mp3"}, {"title": "花海", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/capricorn/04.mp3"}, {"title": "魔术先生", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/capricorn/05.mp3"}, {"title": "说好的幸福呢", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/capricorn/06.mp3"}, {"title": "兰亭序", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/capricorn/07.mp3"}, {"title": "流浪诗人", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/capricorn/08.mp3"}, {"title": "时光机", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/capricorn/09.mp3"}, {"title": "乔克叔叔", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/capricorn/10.mp3"}, {"title": "稻香", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/capricorn/11.mp3"}]}, {"slug": "the-era", "title": "跨时代", "year": 2010, "tracks": [{"title": "跨时代", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/the-era/01.mp3"}, {"title": "说了再见", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/the-era/02.mp3"}, {"title": "烟花易冷", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/the-era/03.mp3"}, {"title": "免费教学录影带", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/the-era/04.mp3"}, {"title": "好久不见", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/the-era/05.mp3"}, {"title": "雨下一整晚", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/the-era/06.mp3"}, {"title": "嘻哈空姐", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/the-era/07.mp3"}, {"title": "我落泪情绪零碎", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/the-era/08.mp3"}, {"title": "爱的飞行日记", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/the-era/09.mp3"}, {"title": "自导自演", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/the-era/10.mp3"}, {"title": "超人不会飞", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/the-era/11.mp3"}]}, {"slug": "exclamation-mark", "title": "惊叹号", "year": 2011, "tracks": [{"title": "惊叹号", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/exclamation-mark/01.mp3"}, {"title": "迷魂曲", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/exclamation-mark/02.mp3"}, {"title": "Mine Mine", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/exclamation-mark/03.mp3"}, {"title": "公主病", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/exclamation-mark/04.mp3"}, {"title": "你好吗", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/exclamation-mark/05.mp3"}, {"title": "疗伤烧肉粽", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/exclamation-mark/06.mp3"}, {"title": "琴伤", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/exclamation-mark/07.mp3"}, {"title": "水手怕水", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/exclamation-mark/08.mp3"}, {"title": "世界未末日", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/exclamation-mark/09.mp3"}, {"title": "皮影戏", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/exclamation-mark/10.mp3"}, {"title": "超跑女神", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/exclamation-mark/11.mp3"}]}, {"slug": "opus-12", "title": "十二新作", "year": 2012, "tracks": [{"title": "四季列车", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/opus-12/01.mp3"}, {"title": "手语", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/opus-12/02.mp3"}, {"title": "公公偏头痛", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/opus-12/03.mp3"}, {"title": "明明就", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/opus-12/04.mp3"}, {"title": "傻笑", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/opus-12/05.mp3"}, {"title": "比较大的大提琴", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/opus-12/06.mp3"}, {"title": "爱你没差", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/opus-12/07.mp3"}, {"title": "红尘客栈", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/opus-12/08.mp3"}, {"title": "梦想启动", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/opus-12/09.mp3"}, {"title": "大笨钟", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/opus-12/10.mp3"}, {"title": "哪里都是你", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/opus-12/11.mp3"}, {"title": "乌克丽丽", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/opus-12/12.mp3"}]}, {"slug": "aiyo-not-bad", "title": "哎呦，不错哦", "year": 2014, "tracks": [{"title": "阳明山", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/aiyo-not-bad/01.mp3"}, {"title": "窃爱", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/aiyo-not-bad/02.mp3"}, {"title": "算什么男人", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/aiyo-not-bad/03.mp3"}, {"title": "天涯过客", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/aiyo-not-bad/04.mp3"}, {"title": "怎么了", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/aiyo-not-bad/05.mp3"}, {"title": "一口气全念对", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/aiyo-not-bad/06.mp3"}, {"title": "我要夏天", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/aiyo-not-bad/07.mp3"}, {"title": "手写的从前", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/aiyo-not-bad/08.mp3"}, {"title": "鞋子特大号", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/aiyo-not-bad/09.mp3"}, {"title": "听爸爸的话", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/aiyo-not-bad/10.mp3"}, {"title": "美人鱼", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/aiyo-not-bad/11.mp3"}, {"title": "听见下雨的声音", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/aiyo-not-bad/12.mp3"}]}, {"slug": "bedtime-stories", "title": "周杰伦的床边故事", "year": 2016, "tracks": [{"title": "床边故事", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/bedtime-stories/01.mp3"}, {"title": "说走就走", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/bedtime-stories/02.mp3"}, {"title": "一点点", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/bedtime-stories/03.mp3"}, {"title": "前世情人", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/bedtime-stories/04.mp3"}, {"title": "英雄", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/bedtime-stories/05.mp3"}, {"title": "不该", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/bedtime-stories/06.mp3"}, {"title": "土耳其冰淇淋", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/bedtime-stories/07.mp3"}, {"title": "告白气球", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/bedtime-stories/08.mp3"}, {"title": "Now You See Me", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/bedtime-stories/09.mp3"}, {"title": "爱情废柴", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/bedtime-stories/10.mp3"}]}, {"slug": "greatest-works", "title": "最伟大的作品", "year": 2022, "tracks": [{"title": "Intro", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/greatest-works/01.mp3"}, {"title": "最伟大的作品", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/greatest-works/02.mp3"}, {"title": "还在流浪", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/greatest-works/03.mp3"}, {"title": "说好不哭", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/greatest-works/04.mp3"}, {"title": "红颜如霜", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/greatest-works/05.mp3"}, {"title": "不爱我就拉倒", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/greatest-works/06.mp3"}, {"title": "Mojito", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/greatest-works/07.mp3"}, {"title": "错过的烟火", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/greatest-works/08.mp3"}, {"title": "等你下课", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/greatest-works/09.mp3"}, {"title": "粉色海洋", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/greatest-works/10.mp3"}, {"title": "倒影", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/greatest-works/11.mp3"}, {"title": "我是如此相信", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/greatest-works/12.mp3"}]}, {"slug": "children-of-the-sun", "title": "太阳之子", "year": 2026, "tracks": [{"title": "太阳之子", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/01.mp3"}, {"title": "西西里", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/02.mp3"}, {"title": "那天下雨了", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/03.mp3"}, {"title": "湘女多情", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/04.mp3"}, {"title": "谁稀罕", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/05.mp3"}, {"title": "七月的极光", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/06.mp3"}, {"title": "爱琴海", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/07.mp3"}, {"title": "I Do", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/08.mp3"}, {"title": "圣徒", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/09.mp3"}, {"title": "女儿殿下", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/10.mp3"}, {"title": "淘金小镇", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/11.mp3"}, {"title": "乡间的路", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/12.mp3"}, {"title": "圣诞星", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/children-of-the-sun/13.mp3"}]}];
+const app = document.getElementById('app');
+const au = document.getElementById('au');
+const bar = document.getElementById('bar');
+const cur = document.getElementById('cur');
+const curalbum = document.getElementById('curalbum');
+const fill = document.getElementById('fill');
+const toggle = document.getElementById('toggle');
+let queueSlug = null, idx = -1;
+
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2200); }
+function album(slug) { return ALBUMS.find(a => a.slug === slug); }
+
+function renderWall() {
+  document.title = '周杰伦专辑 · cyixi';
+  app.innerHTML = '<div class="wrap"><div class="avatar"></div><h1>cyixi</h1>' +
+    '<div class="sub">周杰伦 · 16 张专辑</div><div class="grid">' +
+    ALBUMS.map(a =>
+      '<a class="card" href="#/' + a.slug + '">' +
+      '<span class="cover"><img src="covers/' + a.slug + '.jpg" alt="' + a.title + ' 封面" loading="lazy"><span class="play">▶</span></span>' +
+      '<span class="name">' + a.title + '</span><span class="year">' + a.year + '</span></a>'
+    ).join('') + '</div></div>';
+  window.scrollTo(0, 0);
+}
+
+function renderAlbum(slug) {
+  const a = album(slug);
+  if (!a) { renderWall(); return; }
+  document.title = a.title + ' · 周杰伦';
+  const playingHere = queueSlug === slug && idx >= 0;
+  app.innerHTML = '<div class="awrap">' +
+    '<a class="back" href="#/">← 返回专辑墙</a>' +
+    '<div class="disc' + (playingHere && !au.paused ? ' playing' : '') + '" id="disc"><img src="covers/' + a.slug + '.jpg" alt="' + a.title + ' 封面"></div>' +
+    '<div class="atitle">' + a.title + '</div>' +
+    '<div class="meta">' + a.year + ' · ' + a.tracks.length + ' 首</div>' +
+    '<button class="playall" id="playall">▷ 播放全部</button><ol>' +
+    a.tracks.map((t, i) =>
+      '<li data-i="' + i + '"' + (playingHere && i === idx ? ' class="now"' : '') + '>' +
+      '<span class="no">' + String(i + 1).padStart(2, '0') + '</span>' +
+      '<span class="t">' + t.title + '</span><span class="a">周杰伦</span><span class="heart">♡</span></li>'
+    ).join('') + '</ol></div>';
+  document.getElementById('playall').addEventListener('click', () => play(slug, 0));
+  app.querySelectorAll('li').forEach(li =>
+    li.addEventListener('click', () => play(slug, Number(li.dataset.i))));
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  const slug = location.hash.replace(/^#\/?/, '');
+  if (slug && album(slug)) renderAlbum(slug); else renderWall();
+}
+window.addEventListener('hashchange', route);
+
+function play(slug, i) {
+  const a = album(slug);
+  if (!a || i < 0 || i >= a.tracks.length) return;
+  queueSlug = slug; idx = i;
+  au.src = a.tracks[i].url;
+  au.play().catch(() => {});
+  cur.textContent = a.tracks[i].title;
+  curalbum.textContent = '周杰伦 · ' + a.title;
+  bar.style.display = 'block';
+  markNow();
+}
+function markNow() {
+  const slug = location.hash.replace(/^#\/?/, '');
+  app.querySelectorAll('li').forEach((li, j) =>
+    li.classList.toggle('now', slug === queueSlug && j === idx));
+  const disc = document.getElementById('disc');
+  if (disc) disc.classList.toggle('playing', slug === queueSlug && !au.paused);
+}
+au.addEventListener('playing', () => { toggle.textContent = '⏸'; markNow(); });
+au.addEventListener('pause', () => { toggle.textContent = '▶'; markNow(); });
+au.addEventListener('ended', () => { if (queueSlug) play(queueSlug, idx + 1); });
+au.addEventListener('error', () => {
+  if (au.src) {
+    toast('这首的音频还没上线');
+    const slug = location.hash.replace(/^#\/?/, '');
+    if (slug === queueSlug) {
+      const li = app.querySelectorAll('li')[idx];
+      if (li) li.classList.add('pending');
+    }
+  }
+}, true);
+au.addEventListener('timeupdate', () => { if (au.duration) fill.style.width = (au.currentTime / au.duration * 100) + '%'; });
+document.getElementById('prog').addEventListener('click', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  if (au.duration) au.currentTime = au.duration * (e.clientX - r.left) / r.width;
+});
+toggle.addEventListener('click', () => { if (idx < 0) return; au.paused ? au.play() : au.pause(); });
+document.getElementById('prev').addEventListener('click', () => { if (queueSlug) play(queueSlug, idx - 1); });
+document.getElementById('next').addEventListener('click', () => { if (queueSlug) play(queueSlug, idx + 1); });
+document.getElementById('barinfo').addEventListener('click', () => { if (queueSlug) location.hash = '#/' + queueSlug; });
+route();
+</script>
 </body>
 </html>
