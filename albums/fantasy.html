@@ -44,7 +44,7 @@
   <a class="back" href="index.html">← 返回专辑墙</a>
   <div class="disc" id="disc"><img src="covers/fantasy.jpg" alt="范特西 封面"></div>
   <h1>范特西</h1>
-  <div class="meta">2001 · 10 首</div>
+  <div class="meta">2001 · 13 首</div>
   <button class="playall" id="playall">▷ 播放全部</button>
   <ol>
     <li><span class="no">01</span><span class="t">爱在西元前</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
@@ -57,6 +57,9 @@
     <li><span class="no">08</span><span class="t">威廉古堡</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
     <li><span class="no">09</span><span class="t">双截棍</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
     <li><span class="no">10</span><span class="t">安静</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
+    <li><span class="no">11</span><span class="t">蜗牛 (Live)</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
+    <li><span class="no">12</span><span class="t">你比从前快乐 (Live)</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
+    <li><span class="no">13</span><span class="t">世界末日 (Live)</span><span class="a">周杰伦</span><span class="heart">♡</span></li>
   </ol>
 </div>
 <div id="bar"><div class="in">
@@ -71,7 +74,7 @@
 <div id="toast"></div>
 <audio id="au" preload="none"></audio>
 <script>
-const TRACKS = [{"title": "爱在西元前", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/01.mp3"}, {"title": "爸，我回来了", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/02.mp3"}, {"title": "简单爱", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/03.mp3"}, {"title": "忍者", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/04.mp3"}, {"title": "开不了口", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/05.mp3"}, {"title": "上海一九四三", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/06.mp3"}, {"title": "对不起", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/07.mp3"}, {"title": "威廉古堡", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/08.mp3"}, {"title": "双截棍", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/09.mp3"}, {"title": "安静", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/10.mp3"}];
+const TRACKS = [{"title": "爱在西元前", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/01.mp3"}, {"title": "爸，我回来了", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/02.mp3"}, {"title": "简单爱", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/03.mp3"}, {"title": "忍者", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/04.mp3"}, {"title": "开不了口", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/05.mp3"}, {"title": "上海一九四三", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/06.mp3"}, {"title": "对不起", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/07.mp3"}, {"title": "威廉古堡", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/08.mp3"}, {"title": "双截棍", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/09.mp3"}, {"title": "安静", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/10.mp3"}, {"title": "蜗牛 (Live)", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/11.mp3"}, {"title": "你比从前快乐 (Live)", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/12.mp3"}, {"title": "世界末日 (Live)", "url": "https://cdn.jsdelivr.net/gh/cyixi/cyixi-audio@main/fantasy/13.mp3"}];
 
 const au = document.getElementById('au');
 const disc = document.getElementById('disc');
