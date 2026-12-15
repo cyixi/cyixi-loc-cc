@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+
+  <meta name="author" content="OSWebsite Contributors">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="./src/styles.css">
+  <script type="module" src="./src/main.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://metaver.vip/#person","name":"AI酋长Andy","alternateName":"AIPMAndy","url":"https://metaver.vip/","sameAs":["https://github.com/AIPMAndy/AIPMAndy","https://x.com/AIPMAndy"],"jobTitle":"AI 产品与内容创作者"},{"@type":"WebSite","@id":"https://aipmandy.github.io/OSWebsite/#website","name":"OSWebsite — Your corner of the internet, reimagined.","url":"https://aipmandy.github.io/OSWebsite/","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://metaver.vip/#person"}},{"@type":"WebPage","@id":"https://aipmandy.github.io/OSWebsite/#webpage","name":"OSWebsite — Your corner of the internet, reimagined.","url":"https://aipmandy.github.io/OSWebsite/","description":"OSWebsite — 将个人主页升级成可交互的操作系统。五种视觉主题，五种设备外壳，丰富的内置应用，零依赖部署。","inLanguage":["zh-CN","en"],"isPartOf":{"@id":"https://aipmandy.github.io/OSWebsite/#website"},"author":{"@id":"https://metaver.vip/#person"}}]}</script><link rel="alternate" type="text/plain" href="https://aipmandy.github.io/OSWebsite/llms.txt" title="llms.txt">
+<title>OSWebsite · 可交互的个人主页设计器</title>
+<meta name="description" content="为个人主页挑选主题，在五种设备外观中试用 11 个应用，编辑内容、预览访客界面和导出站点配置。">
+<meta name="theme-color" content="#19222a">
+<link rel="canonical" href="https://aipmandy.github.io/OSWebsite/">
+<link rel="alternate" hreflang="zh-CN" href="https://aipmandy.github.io/OSWebsite/?lang=zh">
+<link rel="alternate" hreflang="en" href="https://aipmandy.github.io/OSWebsite/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://aipmandy.github.io/OSWebsite/">
+<meta property="og:title" content="OSWebsite · 可交互的个人主页设计器">
+<meta property="og:description" content="为个人主页挑选主题，在五种设备外观中试用 11 个应用，编辑内容、预览访客界面和导出站点配置。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aipmandy.github.io/OSWebsite/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://aipmandy.github.io/OSWebsite/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OSWebsite · 可交互的个人主页设计器 / OSWebsite · Interactive portfolio studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OSWebsite · 可交互的个人主页设计器">
+<meta name="twitter:description" content="为个人主页挑选主题，在五种设备外观中试用 11 个应用，编辑内容、预览访客界面和导出站点配置。">
+<meta name="twitter:image" content="https://aipmandy.github.io/OSWebsite/share.png">
+<style>
+.jump-main{position:fixed;z-index:99999;top:5px;left:8px;transform:translateY(-200%);background:#fff;color:#123;padding:12px}
+.jump-main:focus{transform:none}
+button.language{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;padding:5px 10px;line-height:1;font:600 14px/1 "Avenir Next","PingFang SC",sans-serif;letter-spacing:0;background:transparent;color:inherit;border:1px solid currentColor;border-radius:9px;cursor:pointer;flex-shrink:0}
+:focus-visible{outline:3px solid #1481ed;outline-offset:4px}
+.copy-link-field{display:block;width:min(100%,360px);min-height:42px;color:#151924;background:white;font-size:14px}
+#wechat-id,.wechat-id{user-select:all;-webkit-user-select:all}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.language,.jump-main,.copy-link-field,[data-copy-link]{display:none!important}}
+
+
+</style>
+<script type="text/javascript">
+// Keep translated labels separate from application data and stored values.
+window.siteUI = (() => {
+  const [site,titles,descriptions,live] = ["OSWebsite", ["OSWebsite · 可交互的个人主页设计器", "OSWebsite · Interactive portfolio studio"], ["为个人主页挑选主题，在五种设备外观中试用 11 个应用，编辑内容、预览访客界面和导出站点配置。", "Design a personal site with five themes, five device layouts and 11 apps. Edit content locally, preview the visitor view and export your configuration."], true];
+  const labels = {
+  "跳到主要内容": "Skip to content",
+  "主导航": "Main navigation",
+  "复制微信号": "Copy WeChat ID",
+  "个人官网": "Andy’s website",
+  "公司官网": "Company website",
+  "个人官网 ↗": "Andy’s website ↗",
+  "公司官网 ↗": "Company website ↗",
+  "咨询与服务": "Services",
+  "咨询与服务 ↗": "Services ↗",
+  "微信": "WeChat",
+  "联系 Andy": "Contact Andy",
+  "作者与联系": "About and contact",
+  "已复制微信号 AIPMAndy": "WeChat ID copied · AIPMAndy",
+  "已复制微信号 AIPMAndy。": "WeChat ID copied · AIPMAndy",
+  "无法自动复制，请手动选中微信号 AIPMAndy。": "Select and copy the ID manually · AIPMAndy",
+  "请手动选中并复制微信号 AIPMAndy": "Select and copy the ID manually · AIPMAndy",
+  "分享链接": "Copy link",
+  "已复制链接": "Link copied",
+  "OSWebsite · 个人网站设计工作台": "OSWebsite · Personal site studio",
+  "编辑工作区": "Editor panels",
+  "工作台": "Studio",
+  "外观": "Style",
+  "内容": "Content",
+  "应用": "Apps",
+  "分享": "Share",
+  "预览网站": "Preview",
+  "设备预览": "Device preview",
+  "网站设置": "Site settings",
+  "设计你的": "Design your",
+  "个人主页": "personal site",
+  "选一套主题，换上自己的名字。预览里的应用都可以打开。": "Choose a theme, add your name and try the apps in the preview.",
+  "选择主题": "Pick a theme",
+  "编辑我的主页": "Edit my site",
+  "查看 11 个应用": "Explore 11 apps",
+  "分享与导出": "Share and export",
+  "快速查找应用或项目": "Find apps and projects",
+  "主题引擎": "Themes",
+  "设备模拟": "Devices",
+  "动态与桌面": "Preferences",
+  "动态效果": "Motion",
+  "流畅过渡与微动效": "Transitions and animation",
+  "桌面小组件": "Desktop widgets",
+  "时间及项目卡片": "Clock and featured projects",
+  "11 个可交互应用，一套网站内容。": "11 interactive apps for your portfolio.",
+  "站点内容": "Site content",
+  "保存后更新本机预览。你也可以导出 JSON，继续编辑。": "Save to preview locally. Export JSON to keep editing elsewhere.",
+  "品牌名称": "Brand",
+  "短名称": "Short name",
+  "身份介绍": "Role",
+  "一句话主张": "Tagline",
+  "保存并预览": "Save and preview",
+  "导出当前配置": "Export configuration",
+  "导入 JSON 配置": "Import JSON",
+  "本地修改不会写入 Git 仓库。正式发布时请更新": "Local changes stay in this browser. To publish, update",
+  "预览链接只分享主题。本机编辑的内容需要先导出配置并更新网站。": "The link shares your theme only. To share local edits, export the configuration and update your site.",
+  "修改配置": "Edit configuration",
+  "编辑": "Edit",
+  "，填入自己的品牌、链接和作品。": "with your brand, links and projects.",
+  "提交 GitHub": "Use GitHub",
+  "推送项目目录，然后开启 GitHub Pages，或连接 Vercel / Netlify。": "Push the project and enable GitHub Pages, Vercel or Netlify.",
+  "使用访客地址": "Visitor URL",
+  "在网站 URL 后加": "Append",
+  "，获得完整的作品集体验。": "to the URL for the portfolio view.",
+  "复制访客预览地址": "Copy preview link",
+  "打开访客预览": "View as visitor",
+  "下载站点配置": "Download configuration",
+  "品牌配置已保存": "Site saved locally",
+  "配置文件已下载": "Configuration downloaded",
+  "配置已导入，请检查预览": "Configuration imported. Check the preview.",
+  "偏好设置已保存": "Preferences saved",
+  "已重置窗口布局": "Window layout reset",
+  "重置预览": "Reset preview",
+  "全屏网站模式": "View as visitor",
+  "搜索应用": "Search apps",
+  "返回设计工作台": "Return to studio",
+  "设置": "Settings",
+  "文件": "File",
+  "项目": "Projects",
+  "画廊": "Gallery",
+  "偏好设置": "Preferences",
+  "探索": "Explore",
+  "更多可能": "more",
+  "关于我": "About",
+  "项目展厅": "Projects",
+  "文件管理": "Files",
+  "灵感画廊": "Gallery",
+  "灵感笔记": "Notes",
+  "任务看板": "Tasks",
+  "终端": "Terminal",
+  "网络导航": "Links",
+  "数据实验室": "Analytics",
+  "联系我": "Contact",
+  "系统设置": "Settings",
+  "故事与履历": "Story and experience",
+  "开源与产品": "Products and open source",
+  "目录式浏览": "Browse folders",
+  "视觉作品集": "Visual portfolio",
+  "本地自动保存": "Saved locally",
+  "拖动任务流转": "Drag tasks between stages",
+  "探索式命令行": "Simulated shell",
+  "网站与链接": "Sites and links",
+  "示例图表展示": "Example charts",
+  "社交与合作": "Social and collaboration",
+  "个性化外观": "Personalize the interface",
+  "深空星云": "Nebula",
+  "冰川晨光": "Alpine",
+  "黑白艺廊": "Atelier",
+  "琥珀日落": "Solstice",
+  "赛博终端": "Circuit",
+  "让 AI 变成每个人的真实生产力。": "Make AI useful in everyday work.",
+  "星觉 AI 创始人 / AI 产品专家": "Founder, Xingjue AI · AI product specialist",
+  "探索项目": "Explore projects",
+  "有新想法？写下来。": "Jot down an idea",
+  "常用应用": "Favorite apps",
+  "移动端常用应用": "Mobile favorites",
+  "快捷搜索": "Quick search",
+  "搜索命令": "Find a command",
+  "搜索应用、项目或输入指令...": "Find an app, project or command…",
+  "选择一项以打开 ↵": "Select to open ↵",
+  "没有找到匹配的结果": "No matches",
+  "清空搜索": "Clear search",
+  "没有此分类的项目，请选择其他分类。": "No projects in this category. Choose another filter.",
+  "搜索": "Search",
+  "放大": "Maximize",
+  "返回": "Back",
+  "关闭窗口": "Close",
+  "最小化窗口": "Minimize",
+  "最大化窗口": "Maximize",
+  "搜索应用和内容...": "Search apps and content…",
+  "AI 酋长 Andy": "Andy",
+  "从 2017 年开始做 AI，经历腾讯、百度、大模型创业公司，从产品经理到 VP，再到独立创业。今天，继续把复杂的技术做成普通人用得上的产品。": "I started in AI in 2017. My path took me from product management at Tencent and Baidu to a VP role at an AI startup and then independent work. I build practical products from complex technology.",
+  "技术应该让人": "Technology should give us",
+  "更自由": "more freedom",
+  "，而不是更忙。": "and time to think.",
+  "找到我": "Get in touch",
+  "把想法，": "Ideas",
+  "做成": "turned into",
+  "作品。": "projects.",
+  "真正的产品，不在 PPT 里。它们在这里生长。": "Explore working projects and the ideas behind them.",
+  "全部": "All",
+  "开源工具": "Open source",
+  "教程项目": "Guides",
+  "商业实践": "Business",
+  "每一个项目，都从解决一个真实问题开始。": "Every project starts with a real problem.",
+  "在 GitHub 探索更多": "More on GitHub",
+  "探索 GitHub": "Explore GitHub",
+  "收藏夹": "Favorites",
+  "位置": "Locations",
+  "演示文件系统 · 不连接云端": "Demo files · No cloud connection",
+  "一个更自由的数字作品集。": "A different kind of digital portfolio.",
+  "所有项目": "All projects",
+  "返回画廊": "Back to gallery",
+  "按名称排列": "Sort by name",
+  "灵感，": "Ideas",
+  "值得收藏。": "worth keeping.",
+  "六张由 CSS 构成的原创概念海报。无需图片资源，开箱可用。": "Six original posters drawn with CSS.",
+  "我的笔记": "My notes",
+  "我的第一个想法": "My first idea",
+  "只保存在当前浏览器": "Saved in this browser",
+  "把事，": "Get things",
+  "做成。": "done.",
+  "这是一个可以拖动、修改和本地保存的迷你看板。": "Drag cards between stages. Edits are saved locally.",
+  "完成": "Done",
+  "待开始": "To do",
+  "进行中": "In progress",
+  "已完成": "Done",
+  "这是一台安全的模拟终端，不会执行系统命令。": "Simulated terminal. No system commands run.",
+  "输入": "Type",
+  "查看可用命令 · © OSWebsite": "for commands · © OSWebsite",
+  "把真正有价值的网站，放在容易找到的地方。": "Useful links in one place.",
+  "这是一个可替换数据源的可视化界面。": "Example dashboard with a replaceable data source.",
+  "DEMO DATA · 演示数据，非真实业务指标": "DEMO DATA · Illustrative metrics",
+  "页面访问（示例）": "Example visits",
+  "项目点击（示例）": "Example project clicks",
+  "平均停留（示例）": "Example time",
+  "探索趋势": "Trends",
+  "有点子？": "Have an idea?",
+  "聊一聊。": "Let’s talk.",
+  "AI 产品、开源协作、企业服务，或者只是打个招呼。": "Get in touch about AI products, open source or business services.",
+  "外观与显示": "Appearance",
+  "你的网站，你的风格。所有设置将保存在当前浏览器。": "Personalize your site. Settings stay in this browser.",
+  "视觉主题": "Theme",
+  "设备外壳": "Device",
+  "交互偏好": "Interaction",
+  "柔和过渡和微交互": "Transitions and interaction effects",
+  "展示时间和快捷项目卡": "Show clock and featured projects",
+  "个人网站": "Personal site",
+  "AI 求职与成长": "AI careers",
+  "把动图制作变得简单": "Simple GIF creation",
+  "更自由的封面创作": "Create custom covers",
+  "照片处理工作流": "Photo workflows",
+  "让视频制作流程标准化": "Repeatable video production",
+  "本地生意 AI 获客": "AI for local businesses",
+  "普通人的 AI 创作者路线图": "A practical AI creator roadmap",
+  "开始探索 AI": "First AI work",
+  "走过的路径": "Career path",
+  "持续做的事": "Ongoing work",
+  "AI 产品的起点": "Getting into AI products",
+  "持续研究人工智能如何改善人的工作、学习和生活。": "Exploring ways AI can improve work, learning and daily life.",
+  "职业经历": "Career",
+  "腾讯 · 百度": "Tencent · Baidu",
+  "从产品经理岗位出发，把 AI 技术落进复杂的真实业务。": "Putting AI into practice as a product manager in complex businesses.",
+  "创业阶段": "Startup",
+  "大模型独角兽 VP": "VP at an AI startup",
+  "从组织和业务视角，推动 AI 产品从零到一。": "Building a team to take AI products from idea to market.",
+  "现在": "Today",
+  "星觉 AI · 独立创业": "Xingjue AI · Founder",
+  "开源工具、AI 产品与个人成长；将可复用的方法开放给更多人。": "Sharing tools, AI products and practical methods for personal growth.",
+  "我走过的路径": "My journey",
+  "项目分类": "Project filters",
+  "面向创作者的轻量化 GIF 工具方向，围绕低门槛、可复用、易分享展开。": "A lightweight GIF tool for creators, designed for reuse and sharing.",
+  "帮助内容创作者更快完成视觉包装，减少重复设计工作。": "Create visual covers with fewer repetitive design tasks.",
+  "围绕照片处理与生产效率构建的开放工具。": "An open tool for efficient photo processing.",
+  "把 AI 视频制作流程转化成可以持续优化、复用的技能。": "Turn AI video workflows into skills you can reuse and improve.",
+  "研究 AI 如何帮助线下门店建立稳定的数字化获客能力。": "Exploring how AI can help local shops reach customers online.",
+  "面向从零起步者的实践指南，把信息差变成可执行步骤。": "A practical guide for people starting from scratch.",
+  "提示：默认示例使用 GitHub 仓库列表入口。部署前可为每个项目替换为真实的独立项目地址。": "Demo projects link to the GitHub repository list. Add the direct address of each project before publishing.",
+  "确定产品的第一性原理": "Define the product principles",
+  "做好移动端体验": "Polish the mobile experience",
+  "发布第一个开源版本": "Publish the first open-source version",
+  "打开": "Open",
+  "保存": "Save",
+  "导出笔记": "Export notes",
+  "添加任务": "Add task",
+  "删除任务": "Delete task",
+  "已添加到待开始": "Added to To do",
+  "配置文件太大（最大 100 KB）": "Configuration exceeds 100 KB"
+};
+  const key = site + '.language';
+  const choice = new URLSearchParams(location.search).get('lang');
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  const valid = x => x === 'zh' || x === 'en';
+  let english = valid(choice) ? choice === 'en' : valid(saved) ? saved === 'en' : !/^zh/i.test(navigator.language);
+  const pick = (zh,en) => english ? en : zh;
+  const originals = new WeakMap();
+  const has = str => Object.hasOwn(labels,str);
+  function translate(node,attr) {
+    const text = attr ? node.getAttribute(attr) : node.data;
+    if (!text) return;
+    const prior = originals.get(node)?.[attr];
+    const source = prior && prior.translated === text ? prior.source : text;
+    const trim = source.trim();
+    if (!has(trim)) return;
+    const translated = source.replace(trim,()=>labels[trim]);
+    const next = pick(source,translated);
+    if (text === next) return;
+    if (!originals.has(node)) originals.set(node,{});
+    originals.get(node)[attr] = {source,translated};
+    if (attr) node.setAttribute(attr,next);
+    else {
+      const el = node.parentElement;
+      if (el?.tagName === 'OPTION' && !el.hasAttribute('value')) el.value = source;
+      node.data = next;
+    }
+  }
+  function localize(root) {
+    if (!root || (root.parentElement?.closest('pre,script,style,textarea,[translate="no"]'))) return;
+    if (root.nodeType === 3) { translate(root,''); return; }
+    if (root.nodeType !== 1) return;
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{
+      acceptNode(n){ return n.nodeType===1 && n.matches('pre,script,style,textarea,[translate="no"]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+    });
+    let n=root;
+    do {
+      if (n.nodeType===3) translate(n,'');
+      else if(n.hasAttributes()) for(const a of ['aria-label','placeholder','title']) if(n.hasAttribute(a)) translate(n,a);
+    } while ((n=walker.nextNode()));
+  }
+  function metadata(){
+    document.documentElement.lang = pick('zh-CN','en');
+    document.title = pick(...titles);
+    for (const el of document.querySelectorAll('meta[name=description],meta[property="og:description"],meta[name="twitter:description"]')) el.content=pick(...descriptions);
+    for (const el of document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]')) el.content=document.title;
+    document.querySelector('meta[property="og:locale"]').content=pick('zh_CN','en_US');
+    document.querySelector('meta[property="og:locale:alternate"]').content=pick('en_US','zh_CN');
+  }
+  function apply(){
+    for (const b of document.querySelectorAll('[data-language]')) {
+      b.textContent=pick('EN','中文');
+      b.lang=pick('en','zh-CN');
+      b.setAttribute('aria-label',pick('EN · Switch to English','中文 · 切换为中文'));
+    }
+    localize(document.body);
+  }
+  async function copyLink(button,link){
+    let s=button.nextElementSibling;
+    if (!s?.matches('.share-feedback')) {
+      s=document.createElement('span'); s.className='share-feedback'; s.role='status'; button.after(s);
+    }
+    s.replaceChildren();
+    try {
+      await navigator.clipboard.writeText(String(link));
+      s.textContent=pick('已复制链接','Link copied');
+      setTimeout(()=>{if(!s.children.length)s.replaceChildren()},2500);
+    } catch {
+      const f=document.createElement('input'); f.value=link; f.readOnly=true;
+      f.className='copy-link-field'; f.setAttribute('aria-label',pick('手动复制链接','Copy link manually'));
+      s.append(f); f.focus(); f.select();
+    }
+  }
+  metadata();
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('[data-language]'))return;
+    english=!english;
+    const lang=pick('zh','en');
+    try {localStorage.setItem(key,lang)} catch {}
+    if (valid(choice)) {
+      const u=new URL(location.href); u.searchParams.set('lang',lang);
+      try {history.replaceState(history.state,'',u)} catch {}
+    }
+    metadata(); apply();
+    window.dispatchEvent(new Event('site-language'));
+  });
+  document.addEventListener('DOMContentLoaded',()=>{
+    apply();
+    if (live) new MutationObserver(records=>{
+      if(!english)return;
+      for (const r of records) {
+        if (r.type==='characterData') localize(r.target);
+        else for(const n of r.addedNodes) localize(n);
+      }
+    }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  });
+  return {label:x=>english&&has(x)?labels[x]:x,pick,localize,apply,copyLink,get english(){return english}};
+})();
+
+</script>
+</head>
+<body>
+<a class="jump-main" href="#app">跳到主要内容</a>
+
+
+  <div id="app" tabindex="-1"><div class="boot-screen"><div class="brand-mark large">O<span>✳</span></div><p>Preparing your universe...</p></div></div>
+<noscript><style>#app{display:none}body{overflow:auto;padding:24px;line-height:1.8}a{color:inherit}</style>
+ <h1>OSWebsite</h1><p>启用 JavaScript 以制作个人主页。<br>Enable JavaScript to create your portfolio.</p>
+ <p>微信 / WeChat · AIPMAndy</p><p><a href="https://x.com/AIPMAndy">X @AIPMAndy</a> · <a href="https://metaver.vip/">个人官网 / Personal site</a> · <a href="https://www.a6no1.cn/">公司官网 / Company site</a> · <a href="https://github.com/AIPMAndy/OSWebsite">GitHub</a></p></noscript>
+</body>
+</html>
