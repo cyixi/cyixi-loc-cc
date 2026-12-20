@@ -1,30 +1,28 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>cyixi</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-         font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-         background: #fafafa; color: #222; }
-  main { text-align: center; padding: 2rem; }
-  h1 { font-size: 3rem; margin: 0 0 .5rem; letter-spacing: .05em; }
-  p { margin: 0; color: #888; font-size: 1rem; }
-  nav { margin-top: 1.8rem; display: flex; flex-direction: column; gap: .9rem; }
-  nav a { color: #8a8172; text-decoration: none; font-size: .95rem; }
-  nav a:hover { color: #222; }
-</style>
-</head>
-<body>
-<main>
-  <h1>cyixi</h1>
-  <p>cyixi.loc.cc</p>
-  <nav>
-    <a href="albums/">周杰伦专辑 →</a>
-    <a href="ios/">iOS 桌面 · 音乐 →</a>
-    <a href="https://folia-1do.pages.dev/">Folia 一起听 →</a>
-  </nav>
-</main>
-</body>
-</html>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#07080d;color:#f4f1ea;overflow-x:hidden}
+.aurora{position:fixed;inset:-30%;background:radial-gradient(40% 35% at 20% 25%,rgba(255,183,94,.55),transparent 60%),radial-gradient(35% 40% at 82% 20%,rgba(94,140,255,.5),transparent 60%),radial-gradient(45% 40% at 55% 88%,rgba(190,90,255,.38),transparent 62%);filter:blur(50px);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,3%) scale(1.08) rotate(3deg)}}
+main{position:relative;max-width:980px;margin:0 auto;padding:9vh 22px 64px}
+.eyebrow{letter-spacing:.35em;font-size:12px;color:#cfc7b8;text-transform:uppercase}
+h1{font-size:clamp(64px,13vw,132px);line-height:.95;margin:18px 0 14px;font-weight:800;background:linear-gradient(100deg,#fff 20%,#ffd9a0 48%,#9db8ff 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#d8d2c6;font-size:clamp(16px,2.4vw,20px);max-width:620px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:44px}
+.card{position:relative;display:block;text-decoration:none;color:inherit;padding:26px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:.25s;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,217,160,.55);background:rgba(255,255,255,.1)}
+.card .tag{font-size:12px;letter-spacing:.22em;color:#ffd9a0}
+.card h2{margin:12px 0 8px;font-size:25px}.card p{margin:0;color:#cfc9bd;line-height:1.65;font-size:15px}
+.card .go{margin-top:20px;font-size:14px;color:#fff}
+@media(prefers-reduced-motion:reduce){.aurora{animation:none}.card{transition:none}}
+</style></head><body><div class="aurora"></div><main>
+<div class="eyebrow">cyixi.loc.cc</div>
+<h1>cyixi</h1>
+<p class="sub">把音乐、桌面和一起听放在同一个入口。</p>
+<section class="grid">
+<a class="card" href="albums/"><span class="tag">ALBUMS</span><h2>周杰伦专辑</h2><p>16 张专辑墙，底部播放器常驻，切页不断歌。</p><div class="go">进入专辑 →</div></a>
+<a class="card" href="ios/"><span class="tag">DESKTOP</span><h2>iOS 桌面 · 音乐</h2><p>模拟 iOS 桌面与音乐 App，点开就能玩。</p><div class="go">打开桌面 →</div></a>
+<a class="card" href="https://folia-1do.pages.dev/"><span class="tag">TOGETHER</span><h2>Folia 一起听</h2><p>建个房间，两个人听同一首歌。</p><div class="go">进房间 →</div></a>
+</section>
+</main></body></html>
